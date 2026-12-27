@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: plataforma-cursos
+    runtime: node
+    plan: free # para cobrar de verdad, pasalo a "starter" (el gratuito se duerme)
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PAYMENTS_MODE
+        value: demo
+      - key: CURRENCY
+        value: ARS
